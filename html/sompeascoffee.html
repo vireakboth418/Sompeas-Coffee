@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sompease coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="shortcut icon" href="../img/coffelogo.png" type="logo">
+<style>
+  :root {
+    --brown-dark: #2C1810;
+    --brown-mid: #4A2C1A;
+    --accent: #C8860A;
+    --accent-light: #E6A020;
+    --cream: #FDF6EE;
+    --cream-dark: #F5EAD8;
+    --text-dark: #1A0F0A;
+    --text-mid: #5C3D28;
+    --text-light: #9B7355;
+    --border: #E8D8C4;
+    --sidebar-w: 210px;
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow: hidden; height: 100vh; }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--brown-dark);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 10;
+  }
+  .sidebar-brand { padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .brand-name {  font-family: 'Playfair Display', serif; font-size: 20px; color: var(--accent-light); }
+  .brand-sub { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .nav-section-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 18px 20px 6px; }
+  .sidebar-nav .nav-link {
+    color: rgba(255,255,255,0.5); padding: 10px 20px; font-size: 14px; font-weight: 500;
+    border-radius: 8px; margin: 2px 10px; display: flex; align-items: center; gap: 10px; transition: all 0.2s;
+  }
+  .sidebar-nav .nav-link:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.07); }
+  .sidebar-nav .nav-link.active { background: var(--accent); color: #fff; }
+  .sidebar-nav .nav-link i { font-size: 15px; }
+  .sidebar-footer { margin-top: auto; padding: 16px 20px; font-size: 11px; color: rgba(255,255,255,0.2); }
+
+  /* MAIN */
+  #main { margin-left: var(--sidebar-w); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+  .topbar {
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0 28px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .page-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--brown-dark); margin: 0; }
+
+  .content-area { flex: 1; overflow-y: auto; padding: 24px 28px; }
+
+  /* STAT CARD */
+  .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--brown-dark); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+
+  /* FORM OVERRIDES */
+  .form-control, .form-select {
+    border-color: var(--border); border-radius: 8px;
+    font-size: 13px; font-family: 'DM Sans', sans-serif;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,134,10,0.12);
+  }
+  .search-wrap { position: relative; }
+  .search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 14px; z-index: 1; }
+  .search-wrap input { padding-left: 34px; }
+
+  /* TABLE */
+  .table-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .table { margin: 0; }
+  .table thead th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); font-weight: 600; background: var(--cream); border-color: var(--border); padding: 12px 16px; }
+  .table tbody td { vertical-align: middle; border-color: var(--border); padding: 12px 16px; font-size: 13px; }
+  .table-hover tbody tr:hover td { background: var(--cream); }
+  .table tbody tr:last-child td { border-bottom: none; }
+  .item-name { font-weight: 600; margin-bottom: 2px; }
+  .item-desc { font-size: 11px; color: var(--text-light); }
+
+  /* BADGES */
+  .cat-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .cat-espresso { background: #F3EAE0; color: #7A4A28; }
+  .cat-latte { background: #FFF0E0; color: #9B6A2A; }
+  .cat-cold { background: #E0F0FF; color: #1A6B9A; }
+  .cat-tea { background: #E8F5EC; color: #2A7A48; }
+  .cat-pastry { background: #FFE8F0; color: #9A3060; }
+  .cat-other { background: #F0E8FF; color: #5A2A9A; }
+  .stock-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .stock-in { background: #E8F5EE; color: #2D7A4F; }
+  .stock-low { background: #FFF8E1; color: #B8860B; }
+  .stock-out { background: #FDECEA; color: #C0392B; }
+
+  /* ICON BTNS */
+  .icon-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-mid); transition: all 0.15s; font-size: 13px; }
+  .icon-btn.edit:hover { border-color: var(--accent); color: var(--accent); background: #FFF8EE; }
+  .icon-btn.del:hover { border-color: #C0392B; color: #C0392B; background: #FDECEA; }
+
+  /* BREW BUTTON */
+  .btn-brew { background: var(--accent); color: #fff; border: none; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 9px 18px; }
+  .btn-brew:hover { background: var(--accent-light); color: #fff; }
+  .btn-outline-brew { border: 1px solid var(--border); color: var(--text-dark); background: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; border-radius: 8px; }
+  .btn-outline-brew:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ORDER CARDS */
+  .order-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; transition: box-shadow 0.2s; }
+  .order-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .order-id { font-size: 12px; color: var(--text-light); }
+  .order-customer { font-weight: 600; font-size: 14px; }
+  .order-items-list { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .order-total { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--brown-dark); white-space: nowrap; }
+  .os-badge { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .os-pending { background: #FFF8E1; color: #B8860B; }
+  .os-preparing { background: #E8F0FF; color: #2A50AA; }
+  .os-ready { background: #E8F5EE; color: #2D7A4F; }
+  .os-completed { background: #F0F0F0; color: #666; }
+  .status-select { padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 12px; font-family: 'DM Sans', sans-serif; background: #fff; cursor: pointer; outline: none; }
+
+  /* INVENTORY */
+  .inv-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; transition: box-shadow 0.2s; }
+  .inv-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .inv-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .inv-bar-bg { background: var(--cream-dark); border-radius: 4px; height: 6px; }
+  .inv-bar-fill { height: 6px; border-radius: 4px; transition: width 0.3s; }
+  .qty-btn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 7px; background: #fff; cursor: pointer; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-mid); transition: all 0.15s; }
+  .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .qty-num { font-family: 'Playfair Display', serif; font-size: 18px; width: 36px; text-align: center; color: var(--brown-dark); }
+
+  /* SETTINGS */
+  .settings-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .settings-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--brown-dark); padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .settings-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-key { font-size: 13px; font-weight: 500; }
+  .settings-hint { font-size: 11px; color: var(--text-light); }
+  .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+  .form-check-input:focus { box-shadow: 0 0 0 3px rgba(200,134,10,0.12); border-color: var(--accent); }
+  .cat-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border: 1px solid var(--border); border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; margin: 3px; }
+  .cat-tag:hover { border-color: #C0392B; color: #C0392B; }
+  .cat-add { display: inline-flex; align-items: center; gap: 4px; padding: 5px 14px; border: 1px dashed var(--accent); border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--accent); background: #FFF8EE; margin: 3px; transition: all 0.15s; }
+  .cat-add:hover { background: var(--accent); color: #fff; }
+
+  /* MODAL */
+  .modal-content { border: none; border-radius: 16px; font-family: 'DM Sans', sans-serif; }
+  .modal-header { border-bottom: 1px solid var(--border); padding: 20px 24px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--brown-dark); }
+  .modal-body { padding: 20px 24px; }
+  .modal-footer { border-top: 1px solid var(--border); padding: 16px 24px; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ORDER ITEM ROWS */
+  .oi-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .oi-row:last-child { border-bottom: none; }
+  .oi-name { flex: 1; font-size: 13px; font-weight: 500; }
+  .oi-price { font-size: 12px; color: var(--text-light); width: 50px; text-align: right; }
+  .oi-qty-wrap { display: flex; align-items: center; gap: 5px; }
+  .oi-qty-btn { width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 5px; background: #fff; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  .oi-qty-num { width: 24px; text-align: center; font-size: 13px; font-weight: 600; }
+
+  /* TOAST */
+  .brew-toast { background: var(--brown-dark); color: #fff; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 13px; }
+
+  /* EMPTY STATE */
+  .empty-state { text-align: center; padding: 40px; color: var(--text-light); }
+  .empty-icon { font-size: 36px; margin-bottom: 10px; }
+  .logo{
+    width: 90px;
+    height: 90px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name"><img src="../img/coffelogo.png" class="logo"></div>
+    <div class="brand-sub">Wellcome to Sompeas coffee</div>
+  </div>
+  <div class="nav-section-label">Menu</div>
+  <nav class="sidebar-nav">
+    <a class="nav-link active" href="#" onclick="navigate('menu',this)"><i class="bi bi-clipboard2-check"></i> Menu Items</a>
+    <a class="nav-link" href="#" onclick="navigate('orders',this)"><i class="bi bi-bag-check"></i> Orders</a>
+    <a class="nav-link" href="#" onclick="navigate('inventory',this)"><i class="bi bi-boxes"></i> Inventory</a>
+  </nav>
+  <div class="nav-section-label">System</div>
+  <nav class="sidebar-nav">
+    <a class="nav-link" href="#" onclick="navigate('settings',this)"><i class="bi bi-gear"></i> Settings</a>
+  </nav>
+  <div class="sidebar-footer">v2.0 Sompeas Coffee</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="topbar">
+    <h1 class="page-title" id="pageTitle">Menu Items</h1>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-secondary" style="font-size:13px" id="clock"></span>
+      <button class="btn btn-brew" id="addBtn" onclick="openAddModal()"><i class="bi bi-plus-lg me-1"></i>Add Item</button>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- MENU -->
+    <div class="page active" id="page-menu">
+      <div class="row g-3 mb-4" id="menuStats"></div>
+      <div class="d-flex gap-2 mb-3">
+        <div class="search-wrap flex-grow-1">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control" id="menuSearch" placeholder="Search items..." oninput="renderMenu()">
+        </div>
+        <select class="form-select" style="width:auto;min-width:160px" id="catFilter" onchange="renderMenu()">
+          <option value="">All Categories</option>
+          <option>Espresso</option><option>Latte</option><option>Cold</option>
+          <option>Tea</option><option>Pastry</option><option>Other</option>
+        </select>
+        <select class="form-select" style="width:auto;min-width:150px" id="stockFilter" onchange="renderMenu()">
+          <option value="">All Stock</option>
+          <option>In Stock</option><option>Low Stock</option><option>Out of Stock</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <table class="table table-hover">
+          <thead><tr>
+            <th style="width:36px">#</th><th>Item</th><th>Category</th>
+            <th>Price</th><th>Stock</th><th style="width:90px">Actions</th>
+          </tr></thead>
+          <tbody id="menuBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="page" id="page-orders">
+      <div class="row g-3 mb-4" id="orderStats"></div>
+      <div class="d-flex gap-2 mb-3">
+        <div class="search-wrap flex-grow-1">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control" id="orderSearch" placeholder="Search orders..." oninput="renderOrders()">
+        </div>
+        <select class="form-select" style="width:auto;min-width:160px" id="orderStatusFilter" onchange="renderOrders()">
+          <option value="">All Status</option>
+          <option>Pending</option><option>Preparing</option><option>Ready</option><option>Completed</option>
+        </select>
+      </div>
+      <div id="ordersContainer"></div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="page" id="page-inventory">
+      <div class="row g-3 mb-4" id="invStats"></div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0" style="font-family:'Playfair Display',serif;color:var(--text-mid)">Stock Levels</h6>
+        <small class="text-secondary">Click +/− to update quantities</small>
+      </div>
+      <div id="invContainer"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <!-- <div class="page" id="page-settings">
+      <div class="settings-card">
+        <div class="settings-title">☕ Shop Information</div>
+        <div class="settings-row">
+          <div><div class="settings-key">Shop Name</div><div class="settings-hint">Displayed in the header</div></div>
+          <input class="form-control" style="max-width:220px" value="Brew & Co">
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-key">Tagline</div><div class="settings-hint">Short description</div></div>
+          <input class="form-control" style="max-width:220px" value="Coffee Management">
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-key">Currency</div><div class="settings-hint">Prices display format</div></div>
+          <select class="form-select" style="max-width:160px">
+            <option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option><option>THB (฿)</option><option>KHR (៛)</option>
+          </select>
+        </div>
+        <div class="mt-3 text-end"><button class="btn btn-brew" onclick="showToast('Settings saved!')"><i class="bi bi-check-lg me-1"></i>Save Changes</button></div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-title">🔔 Notifications & Alerts</div>
+        <div class="settings-row">
+          <div><div class="settings-key">Low Stock Alert</div><div class="settings-hint">Notify when items are running low</div></div>
+          <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked style="width:42px;height:24px;cursor:pointer"></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-key">New Order Alert</div><div class="settings-hint">Notify when a new order is placed</div></div>
+          <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked style="width:42px;height:24px;cursor:pointer"></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-key">Daily Summary</div><div class="settings-hint">Send daily sales report</div></div>
+          <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" style="width:42px;height:24px;cursor:pointer"></div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-title">🏷️ Categories</div>
+        <div id="catGrid"></div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-title">⚠️ Danger Zone</div>
+        <div class="settings-row">
+          <div><div class="settings-key">Reset All Orders</div><div class="settings-hint">Clear all order history</div></div>
+          <button class="btn btn-sm btn-outline-danger fw-semibold" onclick="resetOrders()">Reset Orders</button>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-key">Reset Inventory</div><div class="settings-hint">Set all stock quantities to default</div></div>
+          <button class="btn btn-sm btn-outline-danger fw-semibold" onclick="resetInventory()">Reset Inventory</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div> -->
+
+<!-- ITEM MODAL -->
+<div class="modal fade" id="itemModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="itemModalTitle">Add New Item</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label">Item Name</label><input class="form-control" id="fi-name" placeholder="e.g. Caramel Latte"></div>
+        <div class="mb-3"><label class="form-label">Description</label><input class="form-control" id="fi-desc" placeholder="Brief description"></div>
+        <div class="row g-2 mb-3">
+          <div class="col-6"><label class="form-label">Category</label>
+            <select class="form-select" id="fi-cat"><option>Espresso</option><option>Latte</option><option>Cold</option><option>Tea</option><option>Pastry</option><option>Other</option></select>
+          </div>
+          <div class="col-6"><label class="form-label">Price ($)</label><input class="form-control" id="fi-price" type="number" step="0.25" min="0" placeholder="0.00"></div>
+        </div>
+        <div class="mb-1"><label class="form-label">Stock Status</label>
+          <select class="form-select" id="fi-stock"><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-brew" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-brew" onclick="saveItem()">Save Item</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">New Order</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label">Customer Name</label><input class="form-control" id="ord-customer" placeholder="e.g. John Smith"></div>
+        <label class="form-label">Select Items</label>
+        <div id="orderItemsList" class="border rounded-3 p-2" style="max-height:300px;overflow-y:auto;border-color:var(--border)!important"></div>
+        <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top fw-bold">
+          <span>Total</span>
+          <span id="orderTotalDisplay" style="font-family:'Playfair Display',serif;font-size:18px;color:var(--brown-dark)">$0.00</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-brew" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-brew" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1100">
+  <div id="brewToast" class="toast brew-toast align-items-center">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg"></div>
+      <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/java.js">
+</script>
+<script src="../js/inventery.js"></script>
+<script src="../js/menudata.js"></script>
+<script src="../js/userdata.js"></script>
+</body>
+</html>
